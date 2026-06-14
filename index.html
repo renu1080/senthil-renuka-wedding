@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Senthil Kumar & Renuka Wedding</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body{
+            background: linear-gradient(135deg,#fff5f5,#fffaf0);
+            color:#333;
+        }
+
+        .hero{
+            height:100vh;
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+            align-items:center;
+            text-align:center;
+            padding:20px;
+        }
+
+        .hero h1{
+            font-size:4rem;
+            color:#b8860b;
+            margin-bottom:10px;
+        }
+
+        .hero p{
+            font-size:1.3rem;
+            margin-bottom:20px;
+        }
+
+        .date{
+            background:#b8860b;
+            color:white;
+            padding:12px 25px;
+            border-radius:30px;
+            font-size:1.2rem;
+        }
+
+        section{
+            padding:70px 20px;
+            text-align:center;
+        }
+
+        h2{
+            color:#b8860b;
+            margin-bottom:20px;
+            font-size:2.2rem;
+        }
+
+        .card{
+            max-width:800px;
+            margin:auto;
+            background:white;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        #countdown{
+            font-size:2rem;
+            font-weight:bold;
+            color:#b8860b;
+            margin-top:20px;
+        }
+
+        footer{
+            background:#b8860b;
+            color:white;
+            text-align:center;
+            padding:20px;
+        }
+
+        @media(max-width:768px){
+            .hero h1{
+                font-size:2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <h1>💍 Senthil Kumar & Renuka</h1>
+        <p>Together with our families, we invite you to celebrate our wedding.</p>
+        <div class="date">23 August 2026</div>
+    </section>
+
+    <section>
+        <h2>Wedding Invitation</h2>
+        <div class="card">
+            <p>
+                With the blessings of our parents and loved ones,
+                we joyfully invite you to join us as we begin a new
+                chapter of love, happiness, and togetherness.
+            </p>
+        </div>
+    </section>
+
+    <section>
+        <h2>Wedding Details</h2>
+        <div class="card">
+            <h3>📅 Date</h3>
+            <p>23 August 2026</p>
+            <br>
+
+            <h3>📍 Venue</h3>
+            <p>Krishna Mahal</p>
+            <p>Thachanallur, Tirunelveli</p>
+            <br>
+
+            <h3>❤️ Bride & Groom</h3>
+            <p>S. Senthil Kumar</p>
+            <p>S. Renuka</p>
+        </div>
+    </section>
+
+    <section>
+        <h2>Countdown to Our Big Day</h2>
+        <div id="countdown"></div>
+    </section>
+
+    <footer>
+        <h3>We look forward to celebrating with you!</h3>
+        <p>Senthil Kumar ❤️ Renuka</p>
+    </footer>
+
+    <script>
+        const weddingDate = new Date("August 23, 2026 00:00:00").getTime();
+
+        const timer = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("countdown").innerHTML =
+                days + " Days " +
+                hours + " Hours " +
+                minutes + " Minutes " +
+                seconds + " Seconds";
+
+            if (distance < 0) {
+                clearInterval(timer);
+                document.getElementById("countdown").innerHTML =
+                    "🎉 The Wedding Day Has Arrived!";
+            }
+        }, 1000);
+    </script>
+
+</body>
+</html>
